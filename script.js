@@ -4,7 +4,7 @@ const translations = {
     heroTitle:'Words are little<br><em>worlds.</em>',heroIntro:"A bilingual notebook exploring linguistics, language learning, and the curious ways we make meaning.",explore:"Explore the journal",
     sectionOne:"THE NOTEBOOK",journalTitle:'Recent <em>entries</em>',journalNote:"Small observations, collected<br>one word at a time.",
     quote:"To have another language is to possess a second soul.",sectionTwo:"THE PERSON BEHIND THE NOTES",
-    aboutTitle:'Curious about<br><em>how we mean.</em>',aboutText:"Hello! I'm [Your Name], an English linguistics student interested in the relationship between language, thought, and everyday life. This is where I keep the questions I can't stop thinking about — from the sounds we make to the meanings we leave unsaid.",
+    aboutTitle:'Curious about<br><em>how we mean.</em>',aboutText:"Hello! I'm David Alan, an Applied linguistics student interested in everyday life. Here is my website!",
     aboutTip:"Currently reading, noticing, and collecting interesting sentences.",sayHello:"Say hello",
     closingTitle:'Stay curious.<br><em>Keep noticing.</em>',closingText:"Thanks for stopping by this little corner of the internet.",
     footerText:"Made slowly, with curiosity and too much coffee."
