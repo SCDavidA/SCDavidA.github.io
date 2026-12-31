@@ -1,0 +1,25 @@
+{
+  "id": 4,
+  "cat": "linguistics",
+  "date": "FIELD NOTE  /  04",
+  "symbol": "→",
+  "visual": "visual-4",
+  "title": {
+    "en": "Meaning in the margins",
+    "zh": "字里行间的意义"
+  },
+  "desc": {
+    "en": "How context quietly changes what a sentence can mean.",
+    "zh": "语境如何悄悄改变一句话可能表达的意思。"
+  },
+  "body": {
+    "en": [
+      "The sentence 'It's cold in here' can be a weather report, a complaint, or an indirect request to close a window. The words stay the same; the situation changes their force.",
+      "This is one reason I love pragmatics: meaning is not stored in sentences alone. It is built between people, in context."
+    ],
+    "zh": [
+      "“这里有点冷”可以是一句天气描述、一种抱怨，也可以是一个希望别人关窗的间接请求。词语没有变化，变化的是它们在具体情境中的作用。",
+      "这也是我喜欢语用学的原因之一：意义并不只储存在句子里，它是在具体语境中、在人与人之间共同建构的。"
+    ]
+  }
+}

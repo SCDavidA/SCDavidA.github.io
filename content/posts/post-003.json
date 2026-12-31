@@ -1,0 +1,25 @@
+{
+  "id": 3,
+  "cat": "culture",
+  "date": "MARGIN NOTE  /  03",
+  "symbol": "…",
+  "visual": "visual-3",
+  "title": {
+    "en": "What silence says",
+    "zh": "沉默也在表达什么"
+  },
+  "desc": {
+    "en": "A tiny thought on pauses, politeness, and what goes unsaid.",
+    "zh": "关于停顿、礼貌，以及那些没有说出口的话的一点思考。"
+  },
+  "body": {
+    "en": [
+      "A pause can mean hesitation, respect, disagreement, or simply the time needed to think. Its meaning depends on who is speaking, who is listening, and what both people expect.",
+      "Pragmatics makes everyday silence feel newly interesting: not an absence of communication, but sometimes a meaningful part of it."
+    ],
+    "zh": [
+      "一次停顿可能意味着犹豫、尊重、不同意，也可能只是思考所需要的时间。它的意义取决于说话者、听话者，以及双方的预期。",
+      "语用学让日常中的沉默变得有趣起来：它并不总是交流的缺席，有时恰恰是交流中有意义的一部分。"
+    ]
+  }
+}

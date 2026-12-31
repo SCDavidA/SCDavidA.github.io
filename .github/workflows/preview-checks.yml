@@ -1,0 +1,53 @@
+name: Development preview checks
+
+on:
+  push:
+    branches:
+      - cms-phase1-content-model
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-tests:
+    name: Static preview and Chromium tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out development revision
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install temporary test dependencies
+        run: npm install --no-save @playwright/test yaml
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run content, CMS configuration, and browser checks
+        run: npx playwright test
+
+      - name: Save screenshots and test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: development-preview-results
+          path: |
+            artifacts/
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 7

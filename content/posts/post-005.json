@@ -1,0 +1,25 @@
+{
+  "id": 5,
+  "cat": "learning",
+  "date": "STUDY LOG  /  05",
+  "symbol": "A—Z",
+  "visual": "visual-5",
+  "title": {
+    "en": "Learning to listen again",
+    "zh": "重新学习倾听"
+  },
+  "desc": {
+    "en": "Moving beyond words to rhythm, stress, and the music of speech.",
+    "zh": "越过单词本身，听见节奏、重音与言语的韵律。"
+  },
+  "body": {
+    "en": [
+      "When listening practice feels difficult, I try shifting my attention away from individual words. Rhythm, stress, and intonation often reveal the shape of a sentence before every word becomes clear.",
+      "Listening is not only decoding. It is learning what to expect, and noticing when the speaker surprises you."
+    ],
+    "zh": [
+      "当听力练习变得困难时，我会试着把注意力从单个单词上移开。节奏、重音和语调，往往能在每个词都听清之前，先让我们感知句子的轮廓。",
+      "倾听不只是解码，也是学习建立预期，并留意说话者何时带来了意料之外的信息。"
+    ]
+  }
+}

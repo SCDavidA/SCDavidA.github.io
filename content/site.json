@@ -1,0 +1,21 @@
+{
+  "siteName": "Lingua Notes",
+  "tagline": {
+    "en": "A bilingual notebook exploring linguistics, language learning, and the curious ways we make meaning.",
+    "zh": "一份关于语言学、语言学习，以及日常表达中微妙意义的双语手记。"
+  },
+  "contactEmail": "aoitori486@gmail.com",
+  "defaultLanguage": "en",
+  "supportedLanguages": [
+    "en",
+    "zh"
+  ],
+  "theme": {
+    "paper": "#f6f4ee",
+    "ink": "#22231f",
+    "muted": "#77776e",
+    "accent": "#e66b45",
+    "secondary": "#b9d6d5"
+  },
+  "note": "Phase 1 content source. Existing live site is intentionally unchanged until the data-loader migration is tested."
+}

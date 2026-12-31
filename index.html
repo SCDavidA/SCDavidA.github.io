@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A bilingual notebook on language, meaning, and the small details of everyday communication.">
   <meta name="theme-color" content="#f6f4ee">
-  <title>Lingua Notes — A language notebook</title>
+  <title>Lingua Notes — Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -14,11 +14,11 @@
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="wordmark" href="#" aria-label="Lingua Notes home"><span class="mark">✳</span> lingua<span class="wordmark-light">notes</span></a>
+    <a class="wordmark" href="index.html" aria-label="Lingua Notes home"><span class="mark">✳</span> lingua<span class="wordmark-light">notes</span></a>
     <nav aria-label="Main navigation">
-      <a href="#journal" data-i18n="navJournal">Journal</a>
-      <a href="#about" data-i18n="navAbout">About</a>
-      <a href="#colophon" data-i18n="navColophon">Colophon</a>
+      <a class="nav-link is-active" href="index.html" aria-current="page" data-i18n="navHome">首页</a>
+      <a class="nav-link" href="journal.html" data-i18n="navJournal">日志</a>
+      <a class="nav-link" href="contact.html" data-i18n="navContact">联络方式</a>
     </nav>
     <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">中 / EN</button>
   </header>
@@ -29,7 +29,7 @@
         <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">A STUDENT'S FIELD NOTES</span></p>
         <h1 data-i18n="heroTitle">Words are little<br><em>worlds.</em></h1>
         <p class="hero-intro" data-i18n="heroIntro">A bilingual notebook exploring linguistics, language learning, and the curious ways we make meaning.</p>
-        <a class="text-link" href="#journal"><span data-i18n="explore">Explore the journal</span> <span aria-hidden="true">↘</span></a>
+        <a class="text-link" href="journal.html"><span data-i18n="explore">Explore the journal</span> <span aria-hidden="true">↘</span></a>
       </div>
       <div class="hero-art" aria-label="Abstract editorial illustration">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -46,20 +46,6 @@
       <div class="ticker-track"><span>PHONETICS</span><i>✳</i><span>SEMANTICS</span><i>✳</i><span>PRAGMATICS</span><i>✳</i><span>LANGUAGE & CULTURE</span><i>✳</i><span>PHONETICS</span><i>✳</i><span>SEMANTICS</span><i>✳</i><span>PRAGMATICS</span><i>✳</i></div>
     </section>
 
-    <section class="journal section-wrap" id="journal">
-      <div class="section-heading">
-        <div><p class="eyebrow">01 / <span data-i18n="sectionOne">THE NOTEBOOK</span></p><h2 data-i18n="journalTitle">Recent <em>entries</em></h2></div>
-        <p class="section-note" data-i18n="journalNote">Small observations, collected<br>one word at a time.</p>
-      </div>
-      <div class="filter-row" id="filters" aria-label="Filter articles">
-        <button class="filter active" data-filter="all" data-en="All notes" data-zh="全部笔记">All notes</button>
-        <button class="filter" data-filter="linguistics" data-en="Linguistics" data-zh="语言学">Linguistics</button>
-        <button class="filter" data-filter="learning" data-en="Learning log" data-zh="学习手记">Learning log</button>
-        <button class="filter" data-filter="culture" data-en="Language & culture" data-zh="语言与文化">Language & culture</button>
-      </div>
-      <div class="post-grid" id="postGrid"></div>
-    </section>
-
     <section class="quote-band">
       <span class="quote-mark">“</span>
       <blockquote data-i18n="quote">To have another language is to possess a second soul.</blockquote>
@@ -67,37 +53,31 @@
       <span class="quote-doodle">a·b·c</span>
     </section>
 
-    <section class="about section-wrap" id="about">
-      <div class="about-stamp">A LITTLE<br>ABOUT ME<br><span>✳</span></div>
-      <div class="about-copy">
-        <p class="eyebrow">02 / <span data-i18n="sectionTwo">THE PERSON BEHIND THE NOTES</span></p>
-        <h2 data-i18n="aboutTitle">Curious about<br><em>how we mean.</em></h2>
-        <p data-i18n="aboutText">Hello! I'm David Alan, an Applied linguistics student interested in everyday life. Here is my website!.</p>
-        <p class="about-small" data-i18n="aboutTip">Currently reading, noticing, and collecting interesting sentences.</p>
-        <a class="text-link" href="mailto:aoitori486@gmail.com"><span data-i18n="sayHello">Say hello</span> <span>↗</span></a>
+    <section class="home-links section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">START HERE / 01</p><h2 data-i18n="homeExploreTitle">A little <em>exploration.</em></h2></div>
+        <p class="section-note" data-i18n="homeExploreNote">Browse the notes or<br>send a message.</p>
       </div>
-      <div class="about-side"><span class="side-number">02—</span><div class="vertical-type">LANGUAGE IS NEVER JUST WORDS</div><span class="side-star">✳</span></div>
-    </section>
-
-    <section class="newsletter">
-      <div class="newsletter-shape">✳</div>
-      <p class="eyebrow">03 / A NOTE TO FUTURE READERS</p>
-      <h2 data-i18n="closingTitle">Stay curious.<br><em>Keep noticing.</em></h2>
-      <p data-i18n="closingText">Thanks for stopping by this little corner of the internet.</p>
-      <a class="round-link" href="#journal" aria-label="Back to journal">↑</a>
+      <div class="home-link-grid">
+        <a class="home-link-card" href="journal.html">
+          <span class="home-link-number">01 / JOURNAL</span>
+          <strong data-i18n="homeJournalTitle">Read the journal <span aria-hidden="true">↗</span></strong>
+          <span data-i18n="homeJournalText">Small observations on language, learning, and culture.</span>
+        </a>
+        <a class="home-link-card" href="contact.html">
+          <span class="home-link-number">02 / CONTACT</span>
+          <strong data-i18n="homeContactTitle">Get in touch <span aria-hidden="true">↗</span></strong>
+          <span data-i18n="homeContactText">Questions, ideas, and thoughtful conversations are welcome.</span>
+        </a>
+      </div>
     </section>
   </main>
 
-  <footer id="colophon">
-    <a class="wordmark" href="#"><span class="mark">✳</span> lingua<span class="wordmark-light">notes</span></a>
+  <footer>
+    <a class="wordmark" href="index.html"><span class="mark">✳</span> lingua<span class="wordmark-light">notes</span></a>
     <p data-i18n="footerText">Made slowly, with curiosity and too much coffee.</p>
-    <div class="footer-right"><a href="mailto:aoitori486@gmail.com">EMAIL ↗</a><span>© <span id="year"></span> LINGUA NOTES</span></div>
+    <div class="footer-right"><a href="journal.html" data-i18n="navJournal">Journal</a><a href="contact.html" data-i18n="navContact">Contact</a><span>© <span id="year"></span> LINGUA NOTES</span></div>
   </footer>
-
-  <dialog id="postDialog" class="post-dialog">
-    <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
-    <p class="eyebrow" id="dialogMeta"></p><h2 id="dialogTitle"></h2><div id="dialogBody" class="dialog-body"></div>
-  </dialog>
   <script src="script.js"></script>
 </body>
 </html>

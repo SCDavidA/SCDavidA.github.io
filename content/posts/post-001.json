@@ -1,0 +1,25 @@
+{
+  "id": 1,
+  "cat": "linguistics",
+  "date": "FIELD NOTE  /  01",
+  "symbol": "/ə/",
+  "visual": "visual-1",
+  "title": {
+    "en": "The quiet life of the schwa",
+    "zh": "/ə/：一个不起眼元音的日常"
+  },
+  "desc": {
+    "en": "Why the most common vowel in English is also the one we barely notice.",
+    "zh": "为什么英语中最常见的元音，恰恰也是最容易被忽略的那个？"
+  },
+  "body": {
+    "en": [
+      "The schwa /ə/ is often described as the most common vowel in English. It appears in unstressed syllables, quietly keeping the rhythm of words such as about, teacher, and support.",
+      "What fascinates me is how it reminds us that speech is not a sequence of carefully pronounced dictionary forms. In natural conversation, sounds are reduced, reshaped, and adapted to rhythm. The schwa is a tiny reminder that language is alive."
+    ],
+    "zh": [
+      "弱读元音 /ə/ 常被称为英语中最常见的元音。它出现在非重读音节中，悄悄维持着 about、teacher 和 support 等词的节奏。",
+      "有趣的是，它提醒我们：真实的口语并不是一连串按照词典发音的单词。在自然对话中，语音会弱化、变化，并适应节奏。/ə/ 是语言鲜活流动的一个小小证据。"
+    ]
+  }
+}
