@@ -1,6 +1,13 @@
 const translations = {
   en: {
-    navJournal:"Journal",navAbout:"About",navColophon:"Colophon",eyebrow:"A STUDENT'S FIELD NOTES",
+    navHome:"Home",navJournal:"Journal",navContact:"Contact",eyebrow:"A STUDENT'S FIELD NOTES",
+    journalPageTitle:'The <em>journal.</em>',journalPageIntro:"Notes on words, learning, and the meanings we make together.",
+    contactEyebrow:"SAY HELLO",contactPageTitle:"Let's stay in <em>conversation.</em>",contactPageIntro:"A small note, a question, or an idea is always welcome.",
+    contactHeading:'Good conversations<br>start with <em>hello.</em>',contactText:"Feel free to get in touch about language, learning, or anything you found interesting in the journal.",
+    emailLabel:"EMAIL",contactFootnote:"Thank you for reading. I look forward to hearing from you.",
+    homeExploreTitle:'A little <em>exploration.</em>',homeExploreNote:"Browse the notes or<br>send a message.",
+    homeJournalTitle:'Read the journal <span aria-hidden="true">↗</span>',homeJournalText:"Small observations on language, learning, and culture.",
+    homeContactTitle:'Get in touch <span aria-hidden="true">↗</span>',homeContactText:"Questions, ideas, and thoughtful conversations are welcome.",
     heroTitle:'Words are little<br><em>worlds.</em>',heroIntro:"A bilingual notebook exploring linguistics, language learning, and the curious ways we make meaning.",explore:"Explore the journal",
     sectionOne:"THE NOTEBOOK",journalTitle:'Recent <em>entries</em>',journalNote:"Small observations, collected<br>one word at a time.",
     quote:"To have another language is to possess a second soul.",sectionTwo:"THE PERSON BEHIND THE NOTES",
@@ -10,7 +17,14 @@ const translations = {
     footerText:"Made slowly, with curiosity and too much coffee."
   },
   zh: {
-    navJournal:"笔记",navAbout:"关于",navColophon:"关于本站",eyebrow:"一位学生的语言观察手记",
+    navHome:"首页",navJournal:"日志",navContact:"联络方式",eyebrow:"一位学生的语言观察手记",
+    journalPageTitle:'语言<em>日志。</em>',journalPageIntro:"记录词语、学习，以及我们共同创造的意义。",
+    contactEyebrow:"欢迎联系",contactPageTitle:'保持<em>交流。</em>',contactPageIntro:"一封简短的邮件、一个问题，或一个想法，都欢迎你告诉我。",
+    contactHeading:'每段交流<br>都从一句<em>你好。</em>开始',contactText:"欢迎来信交流语言、学习，或分享你在日志中读到的有趣内容。",
+    emailLabel:"电子邮箱",contactFootnote:"感谢你的阅读，期待收到你的来信。",
+    homeExploreTitle:'从这里<em>开始。</em>',homeExploreNote:"阅读日志，或<br>与我取得联系。",
+    homeJournalTitle:'阅读日志 <span aria-hidden="true">↗</span>',homeJournalText:"关于语言、学习与文化的细微观察。",
+    homeContactTitle:'联络方式 <span aria-hidden="true">↗</span>',homeContactText:"欢迎提出问题、分享想法，开启一段交流。",
     heroTitle:'词语，是微小的<br><em>世界。</em>',heroIntro:"一份关于语言学、语言学习，以及日常表达中微妙意义的双语手记。",explore:"翻阅手记",
     sectionOne:"语言笔记",journalTitle:'近期<em>文章</em>',journalNote:"收集细微的观察，<br>从一个词开始。",
     quote:"掌握另一种语言，就仿佛拥有了第二个灵魂。",sectionTwo:"关于笔记背后的人",
@@ -91,6 +105,7 @@ function escapeHtml(value){
 }
 
 function renderPosts(){
+  if (!grid) return;
   const visible = posts.filter(p => currentFilter === "all" || p.cat === currentFilter);
   grid.innerHTML = visible.map(p => `<article class="post-card" tabindex="0" role="button" data-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.title[language])}">
     <div class="post-visual ${escapeHtml(p.visual)}"><span class="visual-symbol">${escapeHtml(p.symbol)}</span><span class="visual-note">${escapeHtml(p.date)}</span></div>
@@ -103,6 +118,7 @@ function renderPosts(){
   });
 }
 function openPost(id){
+  if (!dialog) return;
   const p=posts.find(x=>x.id===id);
   if (!p) return;
   document.getElementById("dialogMeta").textContent=p.date+"  /  "+p.cat.toUpperCase();
@@ -117,14 +133,24 @@ function setLanguage(next){
   renderPosts();
   document.getElementById("langSwitch").textContent=next==="en"?"中 / EN":"EN / 中";
 }
-document.getElementById("langSwitch").addEventListener("click",()=>setLanguage(language==="en"?"zh":"en"));
+const languageButton = document.getElementById("langSwitch");
+if (languageButton) {
+  languageButton.addEventListener("click",()=>setLanguage(language==="en"?"zh":"en"));
+}
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
   currentFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderPosts();
 }));
-document.getElementById("dialogClose").addEventListener("click",()=>dialog.close());
-dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
-document.getElementById("year").textContent=new Date().getFullYear();
-renderPosts(); // Render the fallback immediately; replace it when JSON is ready.
-loadPosts().then(renderPosts).catch(error => {
-  console.warn("Using embedded journal fallback:", error);
-});
+if (dialog) {
+  const closeButton = document.getElementById("dialogClose");
+  if (closeButton) closeButton.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+}
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent=new Date().getFullYear();
+
+if (grid) {
+  renderPosts(); // Render the fallback immediately; replace it when JSON is ready.
+  loadPosts().then(renderPosts).catch(error => {
+    console.warn("Using embedded journal fallback:", error);
+  });
+}
