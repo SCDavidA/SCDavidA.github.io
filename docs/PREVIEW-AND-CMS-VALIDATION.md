@@ -30,9 +30,7 @@ The workflow runs on pushes to this development branch and can also be started m
 
 ## Optional hosted preview
 
-For a persistent, shareable preview URL, connect this repository to a separate Vercel project. Configure `main` as the Vercel production branch and leave GitHub Pages unchanged. Commits on `cms-phase1-content-model` should then create Vercel Preview Deployments rather than changing the live GitHub Pages site.
-
-The Vercel project should use the repository root as its root directory and treat the site as a static HTML/CSS/JavaScript project with no build command. Do not add API keys or deployment tokens to repository files. Keep preview access limited to the intended reviewers where the hosting plan supports deployment protection.
+A separate hosting provider is not required. The GitHub Actions workflow provides an isolated HTTP server and browser test environment; its screenshots and reports are stored as workflow artifacts. For hands-on preview, run a static HTTP server locally from this branch. GitHub Pages publishing settings remain untouched.
 
 ## Pages CMS manual acceptance
 
@@ -44,7 +42,7 @@ The CMS uses GitHub OAuth, so the repository owner must complete the first sign-
 4. Confirm the application reads `.pages.yml` and displays Site settings, Journal post index, and Journal posts.
 5. Open an existing article and verify both language variants and the paragraph lists.
 6. Create a temporary article with a unique title such as `CMS PREVIEW TEST — DELETE ME`, save it, and confirm the commit is made to the development branch.
-7. Check whether the CMS also adds the new filename to `content/posts/index.json`. If it does not, the index must be updated separately; a collection save alone is not a complete publishing workflow.
+7. Check whether the CMS also adds the new filename to `content/posts-index.json`. If it does not, the index must be updated separately; a collection save alone is not a complete publishing workflow.
 8. Edit the temporary article and confirm the updated content is saved.
 9. Delete the temporary article and verify both its file and index entry are removed. Confirm the other six articles still load.
 10. Do not perform these create/edit/delete tests against `main`.
