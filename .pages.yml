@@ -13,9 +13,6 @@ content:
         label: Site name
         type: string
         required: true
-      - name: owner
-        label: Owner name
-        type: string
       - name: contactEmail
         label: Contact email
         type: string

@@ -4,7 +4,7 @@ const translations = {
     heroTitle:'Words are little<br><em>worlds.</em>',heroIntro:"A bilingual notebook exploring linguistics, language learning, and the curious ways we make meaning.",explore:"Explore the journal",
     sectionOne:"THE NOTEBOOK",journalTitle:'Recent <em>entries</em>',journalNote:"Small observations, collected<br>one word at a time.",
     quote:"To have another language is to possess a second soul.",sectionTwo:"THE PERSON BEHIND THE NOTES",
-    aboutTitle:'Curious about<br><em>how we mean.</em>',aboutText:"Hello! I'm David Alan, an Applied linguistics student interested in everyday life. Here is my website!",
+    aboutTitle:'Curious about<br><em>how we mean.</em>',aboutText:"Hello! I'm an applied linguistics student interested in language, meaning, and everyday communication. Here I collect small observations and questions about how we use language.",
     aboutTip:"Currently reading, noticing, and collecting interesting sentences.",sayHello:"Say hello",
     closingTitle:'Stay curious.<br><em>Keep noticing.</em>',closingText:"Thanks for stopping by this little corner of the internet.",
     footerText:"Made slowly, with curiosity and too much coffee."
@@ -14,7 +14,7 @@ const translations = {
     heroTitle:'词语，是微小的<br><em>世界。</em>',heroIntro:"一份关于语言学、语言学习，以及日常表达中微妙意义的双语手记。",explore:"翻阅手记",
     sectionOne:"语言笔记",journalTitle:'近期<em>文章</em>',journalNote:"收集细微的观察，<br>从一个词开始。",
     quote:"掌握另一种语言，就仿佛拥有了第二个灵魂。",sectionTwo:"关于笔记背后的人",
-    aboutTitle:'好奇于<br><em>我们如何表达。</em>',aboutText:"你好！我是[你的名字]，一名英语语言学专业的学生，对语言、思维与日常生活之间的联系充满兴趣。这里收藏着那些让我反复思考的问题——从我们发出的声音，到话语中未曾明说的意义。",
+    aboutTitle:'好奇于<br><em>我们如何表达。</em>',aboutText:"你好！我是一名对语言学感兴趣的学生。这里记录我对语言、思维与日常交流的观察与思考。",
     aboutTip:"最近在阅读、观察，并收集有趣的句子。",sayHello:"来打个招呼",
     closingTitle:'保持好奇。<br><em>继续观察。</em>',closingText:"谢谢你来到互联网这个小小角落。",
     footerText:"慢慢制作，带着好奇心，还有喝不完的咖啡。"
@@ -80,12 +80,22 @@ let currentFilter = "all";
 const grid = document.getElementById("postGrid");
 const dialog = document.getElementById("postDialog");
 
+function escapeHtml(value){
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
 function renderPosts(){
   const visible = posts.filter(p => currentFilter === "all" || p.cat === currentFilter);
-  grid.innerHTML = visible.map(p => `<article class="post-card" tabindex="0" role="button" data-id="${p.id}" aria-label="${p.title[language]}">
-    <div class="post-visual ${p.visual}"><span class="visual-symbol">${p.symbol}</span><span class="visual-note">${p.date}</span></div>
-    <span class="post-category">${p.cat.replace("linguistics","LINGUISTICS").replace("learning","LEARNING LOG").replace("culture","LANGUAGE & CULTURE")}</span>
-    <h3>${p.title[language]}</h3><p>${p.desc[language]}</p>
+  grid.innerHTML = visible.map(p => `<article class="post-card" tabindex="0" role="button" data-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.title[language])}">
+    <div class="post-visual ${escapeHtml(p.visual)}"><span class="visual-symbol">${escapeHtml(p.symbol)}</span><span class="visual-note">${escapeHtml(p.date)}</span></div>
+    <span class="post-category">${escapeHtml(({linguistics:"LINGUISTICS",learning:"LEARNING LOG",culture:"LANGUAGE & CULTURE"})[p.cat] || "NOTE")}</span>
+    <h3>${escapeHtml(p.title[language])}</h3><p>${escapeHtml(p.desc[language])}</p>
   </article>`).join("");
   grid.querySelectorAll(".post-card").forEach(card=>{
     card.addEventListener("click",()=>openPost(Number(card.dataset.id)));
@@ -94,9 +104,10 @@ function renderPosts(){
 }
 function openPost(id){
   const p=posts.find(x=>x.id===id);
+  if (!p) return;
   document.getElementById("dialogMeta").textContent=p.date+"  /  "+p.cat.toUpperCase();
   document.getElementById("dialogTitle").textContent=p.title[language];
-  document.getElementById("dialogBody").innerHTML=p.body[language].map(x=>`<p>${x}</p>`).join("");
+  document.getElementById("dialogBody").innerHTML=p.body[language].map(x=>`<p>${escapeHtml(x)}</p>`).join("");
   dialog.showModal();
 }
 function setLanguage(next){

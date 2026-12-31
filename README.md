@@ -1,43 +1,53 @@
 # Lingua Notes — bilingual personal blog
 
-A lightweight, responsive, bilingual (English / Simplified Chinese) static website for an English linguistics student. No framework, build step, database, or paid hosting required.
+A lightweight, responsive, bilingual (English / Simplified Chinese) static website. It uses plain HTML, CSS, and JavaScript and can be hosted on GitHub Pages without a build step.
 
 ## Preview locally
-1. Unzip this folder.
-2. Open `index.html` in a browser.
-3. For a more reliable local preview, use VS Code + the **Live Server** extension and click "Go Live".
 
-## Personalize before publishing
-Search and replace these placeholders:
-- `[Your Name]` — your name in the About section (both languages are in `script.js`).
-- `hello@example.com` — your public contact email (in `index.html`).
-- `Lingua Notes` — your preferred site name, if different.
+1. Open the repository in VS Code.
+2. Start a local static server (for example, the Live Server extension).
+3. Open the local URL shown by the server.
 
-## Add or edit blog posts
-Open `script.js` and find `const posts = [...]`.
-Each post has:
-- `cat`: `linguistics`, `learning`, or `culture`
-- `date`: the small editorial label
-- `symbol` and `visual`: cover-card design
-- `title`, `desc`, `body`: each has `en` and `zh` versions
+The website keeps its embedded starter posts as a fallback. Loading editable JSON content requires HTTP(S), so opening the HTML directly with a `file://` URL uses the fallback rather than the editable files.
 
-Duplicate one post object, change its `id` to a new unique number, and edit both language versions. The six sample entries are illustrative starter content; replace them with your own notes and cite sources where appropriate.
+## Edit content
 
-## Free publishing with GitHub Pages
-1. Create / sign in to a GitHub account: https://github.com
-2. Create a **public** repository named exactly `YOUR-USERNAME.github.io`.
-3. Upload `index.html`, `style.css`, `script.js`, and this README to the repository root (not inside another folder).
-4. Open repository **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**; select `main` and `/ (root)`, then Save.
-6. Wait a few minutes. Your site will be available at `https://YOUR-USERNAME.github.io`.
+- `content/site.json` — site title, bilingual tagline, contact email, language defaults, and theme colors.
+- `content/posts/index.json` — ordered list of the article JSON filenames shown on the website.
+- `content/posts/post-NNN.json` — one bilingual journal article per file.
+- `.pages.yml` — Pages CMS configuration starting point.
 
-GitHub Pages hosting is free for public repositories. A custom domain is optional and normally costs money. GitHub's menus may change slightly over time.
+Each post contains a unique numeric `id`, a category (`linguistics`, `learning`, or `culture`), a date label, a cover symbol/style, and bilingual `title`, `desc`, and `body` fields.
+
+### Add a post
+
+1. Create a JSON file under `content/posts/`, following an existing post's structure.
+2. Give it a new unique numeric `id`.
+3. Include both `en` and `zh` values for its title, summary, and article paragraphs.
+4. Add its filename to the `posts` array in `content/posts/index.json`.
+5. Preview over HTTP(S), then test both languages, category filters, and the article dialog.
+
+The Pages CMS configuration is an initial editing schema, not proof that a production admin workflow is already secured or fully tested. The post collection and its index are separate files, so the index must be maintained when publishing or hiding an entry.
+
+## Safe publishing
+
+- Work on a development branch first.
+- Preview and test changes before proposing them to `main`.
+- Merge only after the site owner has reviewed and explicitly approved the changes.
+- AI-generated edits must remain proposals on a branch or in a draft pull request. AI must not merge or publish directly.
+- Never place GitHub tokens, OAuth secrets, or AI API keys in browser code or public content files.
+
+## GitHub Pages
+
+The site remains a root-level static website. Keep the existing GitHub Pages source and deployment settings unchanged during this migration. Introduce a separate preview/release workflow only after it has been tested.
 
 ## Design notes
-- Editorial / graphic-design direction: warm paper background, muted teal, soft coral, serif headlines, mono labels, abstract typographic shapes.
+
+- Editorial direction: warm paper background, muted teal, soft coral, serif headlines, mono labels, and typographic illustrations.
 - Responsive layout for mobile and desktop.
 - Language toggle, category filters, and article reading dialog are implemented in plain JavaScript.
-- Google Fonts are loaded online; if unavailable, system fallback fonts are used.
+- Google Fonts are loaded online, with system fallback fonts if unavailable.
 
-## Before sharing publicly
-Review contact details and personal information. Do not publish private phone numbers, home address, student ID, or other sensitive data.
+## Privacy
+
+Publish only information intended to be public. Avoid adding personal account identifiers, private contact details, home addresses, phone numbers, student IDs, access tokens, or other unnecessary personal information to editable website content.
