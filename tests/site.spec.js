@@ -6,7 +6,7 @@ import { parse as parseYaml } from "yaml";
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 
 test("content files and CMS schema are structurally consistent", () => {
-  const manifest = readJson("content/posts/index.json");
+  const manifest = readJson("content/posts-index.json");
   const site = readJson("content/site.json");
   const cms = parseYaml(readFileSync(".pages.yml", "utf8"));
 
@@ -38,14 +38,17 @@ test("content files and CMS schema are structurally consistent", () => {
   }
 
   expect(Array.isArray(cms.content)).toBe(true);
+  expect(cms.media).toMatchObject({ input: "assets/uploads", output: "/assets/uploads" });
+  expect(existsSync("assets/uploads")).toBe(true);
   const siteConfig = cms.content.find((item) => item.name === "site");
   const postIndex = cms.content.find((item) => item.name === "posts-index");
   const postsCollection = cms.content.find((item) => item.name === "posts");
 
   expect(siteConfig).toMatchObject({ type: "file", path: "content/site.json", format: "json" });
-  expect(postIndex).toMatchObject({ type: "file", path: "content/posts/index.json", format: "json" });
+  expect(postIndex).toMatchObject({ type: "file", path: "content/posts-index.json", format: "json" });
   expect(postsCollection).toMatchObject({ type: "collection", path: "content/posts", format: "json" });
   expect(postsCollection.filename).toBe("{primary}.json");
+  expect(postsCollection.fields.find((field) => field.name === "coverImage")).toMatchObject({ type: "image" });
 });
 
 test("HTTP preview renders all six journal entries", async ({ page }) => {
@@ -92,7 +95,7 @@ test("failed JSON index request keeps the embedded fallback", async ({ page }) =
       warnings.push(message.text());
     }
   });
-  await page.route("**/content/posts/index.json", (route) =>
+  await page.route("**/content/posts-index.json", (route) =>
     route.fulfill({ status: 503, body: "Preview test: simulated index outage" })
   );
   await page.goto("/");
