@@ -18,7 +18,7 @@
 
 - Add `content/site.json` for site name, bilingual tagline, contact address, language defaults, and theme tokens. It does not store a personal display name.
 - Move the six existing bilingual journal entries into individual JSON files under `content/posts/`.
-- Add `content/posts/index.json` as the ordered manifest of visible post filenames. New posts must be added to this manifest; removing a filename hides the post without deleting its file.
+- Add `content/posts-index.json` as the ordered manifest of visible post filenames. New posts must be added to this manifest; removing a filename hides the post without deleting its file.
 - Update `script.js` to load the manifest and post files asynchronously, validate required bilingual fields, and retain embedded starter data if JSON loading fails.
 - Escape editable post text before inserting it into HTML, so post content is treated as text rather than executable markup.
 - Add `.pages.yml` as a Pages CMS configuration starting point for site settings, the post collection, and the post index.
