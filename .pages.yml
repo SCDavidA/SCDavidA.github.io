@@ -1,0 +1,133 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: site
+    label: Site settings
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: siteName
+        label: Site name
+        type: string
+        required: true
+      - name: owner
+        label: Owner name
+        type: string
+      - name: contactEmail
+        label: Contact email
+        type: string
+      - name: defaultLanguage
+        label: Default language
+        type: select
+        options:
+          values:
+            - en
+            - zh
+      - name: tagline
+        label: Tagline
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: text
+          - name: zh
+            label: Chinese
+            type: text
+      - name: theme
+        label: Theme colors
+        type: object
+        fields:
+          - name: paper
+            label: Background
+            type: string
+          - name: ink
+            label: Text
+            type: string
+          - name: muted
+            label: Muted text
+            type: string
+          - name: accent
+            label: Accent
+            type: string
+          - name: secondary
+            label: Secondary
+            type: string
+
+  - name: posts
+    label: Journal posts
+    type: collection
+    path: content/posts
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title.en
+      fields:
+        - title.en
+        - cat
+        - date
+    fields:
+      - name: id
+        label: Post ID
+        type: number
+        required: true
+      - name: cat
+        label: Category
+        type: select
+        options:
+          values:
+            - linguistics
+            - learning
+            - culture
+        required: true
+      - name: date
+        label: Editorial label
+        type: string
+      - name: symbol
+        label: Cover symbol
+        type: string
+      - name: visual
+        label: Cover style
+        type: string
+      - name: title
+        label: Title
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+            required: true
+          - name: zh
+            label: Chinese
+            type: string
+            required: true
+      - name: desc
+        label: Summary
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: text
+          - name: zh
+            label: Chinese
+            type: text
+      - name: body
+        label: Article paragraphs
+        type: object
+        fields:
+          - name: en
+            label: English paragraphs
+            type: list
+            field:
+              name: paragraph
+              label: Paragraph
+              type: text
+          - name: zh
+            label: Chinese paragraphs
+            type: list
+            field:
+              name: paragraph
+              label: Paragraph
+              type: text
