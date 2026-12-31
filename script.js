@@ -21,7 +21,7 @@ const translations = {
   }
 };
 
-const posts = [
+let posts = [
  {id:1,cat:"linguistics",date:"FIELD NOTE  /  01",symbol:"/ə/",visual:"visual-1",title:{en:"The quiet life of the schwa",zh:"/ə/：一个不起眼元音的日常"},desc:{en:"Why the most common vowel in English is also the one we barely notice.",zh:"为什么英语中最常见的元音，恰恰也是最容易被忽略的那个？"},body:{en:["The schwa /ə/ is often described as the most common vowel in English. It appears in unstressed syllables, quietly keeping the rhythm of words such as about, teacher, and support.","What fascinates me is how it reminds us that speech is not a sequence of carefully pronounced dictionary forms. In natural conversation, sounds are reduced, reshaped, and adapted to rhythm. The schwa is a tiny reminder that language is alive."],zh:["弱读元音 /ə/ 常被称为英语中最常见的元音。它出现在非重读音节中，悄悄维持着 about、teacher 和 support 等词的节奏。","有趣的是，它提醒我们：真实的口语并不是一连串按照词典发音的单词。在自然对话中，语音会弱化、变化，并适应节奏。/ə/ 是语言鲜活流动的一个小小证据。"]}},
  {id:2,cat:"learning",date:"STUDY LOG  /  02",symbol:"言",visual:"visual-2",title:{en:"A word I can't translate",zh:"一个无法直接翻译的词"},desc:{en:"Keeping a small collection of words that carry more than their definitions.",zh:"收集那些承载着词典释义之外更多意味的词。"},body:{en:["Some words travel badly between languages. Not because they are impossible to explain, but because their associations, histories, and emotional textures do not fit neatly into one equivalent.","My current habit: when I meet one, I write down its context instead of searching for a one-word translation. Meaning often lives in the company a word keeps."],zh:["有些词很难在语言之间顺畅地旅行。这并不是因为它们无法解释，而是因为它们的联想、历史和情感质地，很难被一个对应词完整装下。","我最近养成了一个习惯：遇到这样的词时，先记下它出现的语境，而不是急着寻找一个词对词的翻译。意义往往存在于一个词所处的关系之中。"]}},
  {id:3,cat:"culture",date:"MARGIN NOTE  /  03",symbol:"…",visual:"visual-3",title:{en:"What silence says",zh:"沉默也在表达什么"},desc:{en:"A tiny thought on pauses, politeness, and what goes unsaid.",zh:"关于停顿、礼貌，以及那些没有说出口的话的一点思考。"},body:{en:["A pause can mean hesitation, respect, disagreement, or simply the time needed to think. Its meaning depends on who is speaking, who is listening, and what both people expect.","Pragmatics makes everyday silence feel newly interesting: not an absence of communication, but sometimes a meaningful part of it."],zh:["一次停顿可能意味着犹豫、尊重、不同意，也可能只是思考所需要的时间。它的意义取决于说话者、听话者，以及双方的预期。","语用学让日常中的沉默变得有趣起来：它并不总是交流的缺席，有时恰恰是交流中有意义的一部分。"]}},
@@ -29,6 +29,20 @@ const posts = [
  {id:5,cat:"learning",date:"STUDY LOG  /  05",symbol:"A—Z",visual:"visual-5",title:{en:"Learning to listen again",zh:"重新学习倾听"},desc:{en:"Moving beyond words to rhythm, stress, and the music of speech.",zh:"越过单词本身，听见节奏、重音与言语的韵律。"},body:{en:["When listening practice feels difficult, I try shifting my attention away from individual words. Rhythm, stress, and intonation often reveal the shape of a sentence before every word becomes clear.","Listening is not only decoding. It is learning what to expect, and noticing when the speaker surprises you."],zh:["当听力练习变得困难时，我会试着把注意力从单个单词上移开。节奏、重音和语调，往往能在每个词都听清之前，先让我们感知句子的轮廓。","倾听不只是解码，也是学习建立预期，并留意说话者何时带来了意料之外的信息。"]}},
  {id:6,cat:"culture",date:"MARGIN NOTE  /  06",symbol:"?",visual:"visual-6",title:{en:"The many lives of 'please'",zh:"Please 的不同面貌"},desc:{en:"A polite word is never just a polite word.",zh:"一个表示礼貌的词，从来不只是礼貌本身。"},body:{en:["'Please' can soften a request, signal impatience, or sound surprisingly formal depending on tone and context. Politeness is not a fixed property attached to a word.","I want to keep noticing these tiny shifts: the distance between what a phrase literally says and what it does in a conversation."],zh:["Please 可以让请求听起来更委婉，也可能在特定语气中显得不耐烦，或带有意外的正式感。礼貌并不是固定附着在某个词上的属性。","我想继续观察这些细微变化：一句话字面上说了什么，与它在对话中实际完成了什么之间，往往存在着有趣的距离。"]}}
 ];
+
+// Load editable journal entries from content/posts. The embedded entries above remain
+// as a compatibility fallback for local previews or temporary network failures.
+async function loadPosts(){
+  const paths = Array.from({length: 6}, (_, index) =>
+    `content/posts/post-${String(index + 1).padStart(3, "0")}.json`
+  );
+  const entries = await Promise.all(paths.map(async path => {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`Could not load ${path}: ${response.status}`);
+    return response.json();
+  }));
+  if (entries.length) posts = entries;
+}
 
 let language = "en";
 let currentFilter = "all";
@@ -68,4 +82,7 @@ document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
 document.getElementById("dialogClose").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
 document.getElementById("year").textContent=new Date().getFullYear();
-renderPosts();
+renderPosts(); // Render the fallback immediately; replace it when JSON is ready.
+loadPosts().then(renderPosts).catch(error => {
+  console.warn("Using embedded journal fallback:", error);
+});
