@@ -47,6 +47,8 @@ The CMS uses GitHub OAuth, so the repository owner must complete the first sign-
 9. Delete the temporary article and verify both its file and index entry are removed. Confirm the other six articles still load.
 10. Do not perform these create/edit/delete tests against `main`.
 
+Lists in Pages CMS fields use the value type plus `list: true` (for example, `type: string` and `list: true`); `type: list` and a nested `field:` property are not valid field definitions. The configuration enables `settings.content.merge: true` so keys not exposed in the editor (such as site metadata) are preserved when structured files are saved.
+
 A successful YAML parse or a visible collection is not proof that OAuth, repository access, writes, or index synchronization work. Record each of those outcomes separately.
 
 ## Acceptance record
