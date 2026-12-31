@@ -13,8 +13,9 @@ The website keeps its embedded starter posts as a fallback. Loading editable JSO
 ## Edit content
 
 - `content/site.json` — site title, bilingual tagline, contact email, language defaults, and theme colors.
-- `content/posts/index.json` — ordered list of the article JSON filenames shown on the website.
+- `content/posts-index.json` — ordered list of the article JSON filenames shown on the website.
 - `content/posts/post-NNN.json` — one bilingual journal article per file.
+- `assets/uploads/` — media uploaded through Pages CMS.
 - `.pages.yml` — Pages CMS configuration starting point.
 
 Each post contains a unique numeric `id`, a category (`linguistics`, `learning`, or `culture`), a date label, a cover symbol/style, and bilingual `title`, `desc`, and `body` fields.
@@ -24,10 +25,10 @@ Each post contains a unique numeric `id`, a category (`linguistics`, `learning`,
 1. Create a JSON file under `content/posts/`, following an existing post's structure.
 2. Give it a new unique numeric `id`.
 3. Include both `en` and `zh` values for its title, summary, and article paragraphs.
-4. Add its filename to the `posts` array in `content/posts/index.json`.
+4. Add its filename to the `posts` array in `content/posts-index.json`.
 5. Preview over HTTP(S), then test both languages, category filters, and the article dialog.
 
-The Pages CMS configuration is an initial editing schema, not proof that a production admin workflow is already secured or fully tested. The post collection and its index are separate files, so the index must be maintained when publishing or hiding an entry.
+The Pages CMS configuration is an initial editing schema, not proof that a production admin workflow is already secured or fully tested. The post manifest is stored outside the collection directory to prevent it from being treated as an article. Keep the manifest synchronized when adding or removing a post; this CMS configuration does not automate that relationship.
 
 ## Safe publishing
 
