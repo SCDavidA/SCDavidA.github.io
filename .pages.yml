@@ -56,6 +56,20 @@ content:
             label: Secondary
             type: string
 
+  - name: posts-index
+    label: Journal post index
+    type: file
+    path: content/posts/index.json
+    format: json
+    fields:
+      - name: posts
+        label: Published post filenames
+        type: list
+        field:
+          name: filename
+          label: JSON filename
+          type: string
+
   - name: posts
     label: Journal posts
     type: collection
