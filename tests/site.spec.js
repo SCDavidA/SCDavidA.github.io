@@ -120,7 +120,7 @@ test("shared navigation changes pages and the logo returns home", async ({ page 
   await expect(page.locator(".nav-link.is-active")).toHaveAttribute("href", "contact.html");
 
   await page.locator(".wordmark").first().click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/index\.html$/);
   await expect(page.locator(".nav-link.is-active")).toHaveAttribute("href", "index.html");
 });
 
