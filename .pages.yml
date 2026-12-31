@@ -61,11 +61,8 @@ content:
     fields:
       - name: posts
         label: Published post filenames
-        type: list
-        field:
-          name: filename
-          label: JSON filename
-          type: string
+        type: string
+        list: true
 
   - name: posts
     label: Journal posts
@@ -133,15 +130,13 @@ content:
         fields:
           - name: en
             label: English paragraphs
-            type: list
-            field:
-              name: paragraph
-              label: Paragraph
-              type: text
+            type: text
+            list: true
           - name: zh
             label: Chinese paragraphs
-            type: list
-            field:
-              name: paragraph
-              label: Paragraph
-              type: text
+            type: text
+            list: true
+
+settings:
+  content:
+    merge: true
