@@ -1,0 +1,25 @@
+{
+  "id": 6,
+  "cat": "culture",
+  "date": "MARGIN NOTE  /  06",
+  "symbol": "?",
+  "visual": "visual-6",
+  "title": {
+    "en": "The many lives of 'please'",
+    "zh": "Please 的不同面貌"
+  },
+  "desc": {
+    "en": "A polite word is never just a polite word.",
+    "zh": "一个表示礼貌的词，从来不只是礼貌本身。"
+  },
+  "body": {
+    "en": [
+      "'Please' can soften a request, signal impatience, or sound surprisingly formal depending on tone and context. Politeness is not a fixed property attached to a word.",
+      "I want to keep noticing these tiny shifts: the distance between what a phrase literally says and what it does in a conversation."
+    ],
+    "zh": [
+      "Please 可以让请求听起来更委婉，也可能在特定语气中显得不耐烦，或带有意外的正式感。礼貌并不是固定附着在某个词上的属性。",
+      "我想继续观察这些细微变化：一句话字面上说了什么，与它在对话中实际完成了什么之间，往往存在着有趣的距离。"
+    ]
+  }
+}
