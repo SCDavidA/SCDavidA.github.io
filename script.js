@@ -33,7 +33,7 @@ let posts = [
 // Load editable journal entries from content/posts. The embedded entries above remain
 // as a compatibility fallback for local previews or temporary network failures.
 async function loadPosts(){
-  const manifestResponse = await fetch("content/posts/index.json");
+  const manifestResponse = await fetch("content/posts-index.json");
   if (!manifestResponse.ok) {
     throw new Error(`Could not load journal index: ${manifestResponse.status}`);
   }
