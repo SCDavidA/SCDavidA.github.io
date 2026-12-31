@@ -5,6 +5,22 @@ import { parse as parseYaml } from "yaml";
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 
+const validFieldTypes = new Set([
+  "boolean", "code", "date", "file", "image", "number", "reference",
+  "rich-text", "select", "string", "text", "color", "uuid", "object", "block"
+]);
+
+function validatePagesCmsFields(fields) {
+  for (const field of fields ?? []) {
+    expect(validFieldTypes.has(field.type), `Unsupported Pages CMS field type: ${field.type}`).toBe(true);
+    expect(field).not.toHaveProperty("field");
+    if (field.list !== undefined) {
+      expect(typeof field.list === "boolean" || (field.list && typeof field.list === "object")).toBe(true);
+    }
+    if (field.type === "object") validatePagesCmsFields(field.fields);
+  }
+}
+
 test("content files and CMS schema are structurally consistent", () => {
   const manifest = readJson("content/posts-index.json");
   const site = readJson("content/site.json");
@@ -38,6 +54,8 @@ test("content files and CMS schema are structurally consistent", () => {
   }
 
   expect(Array.isArray(cms.content)).toBe(true);
+  expect(cms.settings).toMatchObject({ content: { merge: true } });
+  for (const entry of cms.content) validatePagesCmsFields(entry.fields);
   expect(cms.media).toMatchObject({ input: "assets/uploads", output: "/assets/uploads" });
   expect(existsSync("assets/uploads")).toBe(true);
   const siteConfig = cms.content.find((item) => item.name === "site");
@@ -49,6 +67,10 @@ test("content files and CMS schema are structurally consistent", () => {
   expect(postsCollection).toMatchObject({ type: "collection", path: "content/posts", format: "json" });
   expect(postsCollection.filename).toBe("{primary}.json");
   expect(postsCollection.fields.find((field) => field.name === "coverImage")).toMatchObject({ type: "image" });
+  expect(postIndex.fields.find((field) => field.name === "posts")).toMatchObject({ type: "string", list: true });
+  const bodyField = postsCollection.fields.find((field) => field.name === "body");
+  expect(bodyField.fields.find((field) => field.name === "en")).toMatchObject({ type: "text", list: true });
+  expect(bodyField.fields.find((field) => field.name === "zh")).toMatchObject({ type: "text", list: true });
 });
 
 test("HTTP preview renders all six journal entries", async ({ page }) => {
