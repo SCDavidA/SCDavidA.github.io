@@ -33,15 +33,46 @@ let posts = [
 // Load editable journal entries from content/posts. The embedded entries above remain
 // as a compatibility fallback for local previews or temporary network failures.
 async function loadPosts(){
-  const paths = Array.from({length: 6}, (_, index) =>
-    `content/posts/post-${String(index + 1).padStart(3, "0")}.json`
-  );
-  const entries = await Promise.all(paths.map(async path => {
+  const manifestResponse = await fetch("content/posts/index.json");
+  if (!manifestResponse.ok) {
+    throw new Error(`Could not load journal index: ${manifestResponse.status}`);
+  }
+
+  const manifest = await manifestResponse.json();
+  if (!manifest || !Array.isArray(manifest.posts)) {
+    throw new Error("Journal index must contain a posts array.");
+  }
+
+  const filenames = manifest.posts;
+  if (filenames.some(name =>
+    typeof name !== "string" ||
+    name !== name.split("/").pop() ||
+    !name.toLowerCase().endsWith(".json") ||
+    name.startsWith(".")
+  )) {
+    throw new Error("Journal index contains an invalid post filename.");
+  }
+  if (new Set(filenames).size !== filenames.length) {
+    throw new Error("Journal index contains duplicate post filenames.");
+  }
+
+  const entries = await Promise.all(filenames.map(async filename => {
+    const path = `content/posts/${encodeURIComponent(filename)}`;
     const response = await fetch(path);
-    if (!response.ok) throw new Error(`Could not load ${path}: ${response.status}`);
+    if (!response.ok) throw new Error(`Could not load ${filename}: ${response.status}`);
     return response.json();
   }));
-  if (entries.length) posts = entries;
+
+  if (entries.some(post =>
+    !post || !Number.isInteger(post.id) ||
+    !post.title || !post.title.en || !post.title.zh ||
+    !post.desc || !post.desc.en || !post.desc.zh ||
+    !post.body || !Array.isArray(post.body.en) || !Array.isArray(post.body.zh)
+  )) {
+    throw new Error("A journal post is missing required bilingual fields.");
+  }
+
+  posts = entries.sort((a, b) => a.id - b.id);
 }
 
 let language = "en";
