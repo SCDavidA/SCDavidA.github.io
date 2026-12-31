@@ -148,6 +148,9 @@ if (dialog) {
 const yearElement = document.getElementById("year");
 if (yearElement) yearElement.textContent=new Date().getFullYear();
 
+// Apply the default English interface on every page before users interact.
+setLanguage(language);
+
 if (grid) {
   renderPosts(); // Render the fallback immediately; replace it when JSON is ready.
   loadPosts().then(renderPosts).catch(error => {

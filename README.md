@@ -4,11 +4,21 @@ A lightweight, responsive, bilingual (English / Simplified Chinese) static websi
 
 ## Preview locally
 
-1. Open the repository in VS Code.
-2. Start a local static server (for example, the Live Server extension).
-3. Open the local URL shown by the server.
+Run a static HTTP server from the repository root:
 
-The website keeps its embedded starter posts as a fallback. Loading editable JSON content requires HTTP(S), so opening the HTML directly with a `file://` URL uses the fallback rather than the editable files.
+```bash
+python3 -m http.server 8000
+```
+
+On Windows, use `py -m http.server 8000`.
+
+Open the three independent pages:
+
+- Home: `http://localhost:8000/`
+- Journal: `http://localhost:8000/journal.html`
+- Contact: `http://localhost:8000/contact.html`
+
+The shared top navigation connects all three pages. The site keeps its embedded six-post starter set as a fallback. Loading editable JSON content requires HTTP(S), so opening an HTML file directly with a `file://` URL uses the fallback rather than the editable files.
 
 ## Edit content
 
