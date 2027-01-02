@@ -78,7 +78,7 @@ test("content files and CMS schema are structurally consistent", () => {
 
 test("home page shows the hero and separate page entrances", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/Lingua Notes.*Home/);
+  await expect(page).toHaveTitle(/MyNotes.*Home/);
   await expect(page.locator(".hero h1")).toContainText("Words are little");
   await expect(page.locator(".home-link-card")).toHaveCount(2);
   await expect(page.locator(".home-link-card[href='journal.html']")).toBeVisible();
@@ -91,7 +91,7 @@ test("journal page loads all six JSON articles independently", async ({ page }) 
   await page.goto("/journal.html");
   const response = await indexResponse;
   expect(response.ok()).toBe(true);
-  await expect(page).toHaveTitle(/Lingua Notes.*Journal/);
+  await expect(page).toHaveTitle(/MyNotes.*Journal/);
   await expect(page.locator("#postGrid .post-card")).toHaveCount(6);
   await expect(page.locator("#postGrid .post-card h3").first()).toContainText("schwa");
   await expect(page.locator(".filter")).toHaveCount(4);
@@ -99,11 +99,14 @@ test("journal page loads all six JSON articles independently", async ({ page }) 
 
 test("contact page exposes only the approved email contact", async ({ page }) => {
   await page.goto("/contact.html");
-  await expect(page).toHaveTitle(/Lingua Notes.*Contact/);
-  const email = page.locator(".contact-card");
-  await expect(email).toContainText("aoitori486@gmail.com");
-  await expect(email).toHaveAttribute("href", "mailto:aoitori486@gmail.com");
+  await expect(page).toHaveTitle(/MyNotes.*Contact/);
+  const email = page.locator("a[href^='mailto:']");
+  await expect(email).toContainText("david040811@163.com");
+  await expect(email).toHaveAttribute("href", "mailto:david040811@163.com");
   await expect(page.locator("a[href^='mailto:']")).toHaveCount(1);
+  const resume = page.locator("a.resume-card");
+  await expect(resume).toHaveAttribute("href", "assets/Resume_Email.pdf.pdf");
+  await expect(resume).toHaveAttribute("target", "_blank");
 });
 
 test("shared navigation changes pages and the logo returns home", async ({ page }) => {
