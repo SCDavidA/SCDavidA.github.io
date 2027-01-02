@@ -187,3 +187,17 @@ a{color:inherit;text-decoration:none}.topbar{height:78px;padding:0 7vw;display:f
   .contact-card strong { font-size: 14px; }
   .contact-card-arrow { right: 17px; bottom: 16px; }
 }
+
+/* Contact page greeting and resume link. */
+.greeting-highlight { color: var(--orange); }
+.contact-actions {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+.resume-card { background: #f0e3d9; }
+.resume-card:hover { background: #ead8cb; }
+.resume-card .contact-card-label { color: #8a624f; }
+@media(max-width:760px) {
+  .contact-actions { gap: 13px; }
+}
