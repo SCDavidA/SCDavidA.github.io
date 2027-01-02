@@ -10,8 +10,49 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Contact-only editorial palette */
+    body.contact-page-theme {
+      --paper: #F5F5F2;
+      --ink: #555753;
+      --muted: #A4A49E;
+      --orange: #C84C3A;
+      --blue: #D8D8D3;
+      --line: #D8D8D3;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .contact-page-theme .mark,
+    .contact-page-theme .greeting-highlight,
+    .contact-page-theme .page-intro h1 em,
+    .contact-page-theme .contact-card-arrow { color: #C84C3A; }
+    .contact-page-theme .wordmark-light,
+    .contact-page-theme .page-index,
+    .contact-page-theme .eyebrow,
+    .contact-page-theme .contact-footnote,
+    .contact-page-theme .contact-card-label { color: #A4A49E; }
+    .contact-page-theme .topbar nav a[aria-current="page"]::after,
+    .contact-page-theme .eyebrow-line { background: #C84C3A; }
+    .contact-page-theme .lang-switch { border-color: #555753; color: #555753; }
+    .contact-page-theme .page-intro-copy,
+    .contact-page-theme .contact-copy > p:not(.eyebrow) { color: #777872; }
+    .contact-page-theme .contact-card {
+      background: #D8D8D3;
+      color: #555753;
+    }
+    .contact-page-theme .contact-card:hover { background: #CECEC8; }
+    .contact-page-theme .resume-card { background: #ECECE8; }
+    .contact-page-theme .resume-card:hover { background: #E3E3DE; }
+    .contact-page-theme .contact-card .contact-card-label { color: #777872; }
+    .contact-page-theme .contact-footnote { border-color: #D8D8D3; }
+    .contact-page-theme .topbar,
+    .contact-page-theme .page-intro { border-color: #D8D8D3; }
+    .contact-page-theme footer { color: #555753; }
+    .contact-page-theme .footer-right span,
+    .contact-page-theme footer p { color: #A4A49E; }
+  </style>
 </head>
-<body>
+<body class="contact-page-theme">
   <div class="paper-grain" aria-hidden="true"></div>
   <header class="topbar">
     <a class="wordmark" href="index.html" aria-label="MyNotes home"><span class="mark">✳</span> My<span class="wordmark-light">Notes</span></a>
