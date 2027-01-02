@@ -10,6 +10,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Home-only five-colour palette. Scoped here so other pages stay unchanged. */
+    body.home-page-theme {
+      --paper: #F5F5F2;
+      --ink: #555753;
+      --muted: #A4A49E;
+      --orange: #C84C3A;
+      --blue: #D8D8D3;
+      --line: #D8D8D3;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .home-page-theme .wordmark-light { color: #A4A49E; }
+    .home-page-theme .sun { background: #D8D8D3; }
+    .home-page-theme .orbit { border-color: #A4A49E; }
+    .home-page-theme .orbit-two { border-color: #C84C3A; }
+    .home-page-theme .hero-intro,
+    .home-page-theme .about-copy > p:not(.eyebrow) { color: #555753; }
+    .home-page-theme .ticker { background: #D8D8D3; color: #555753; }
+    .home-page-theme .quote-band { background: #D8D8D3; }
+    .home-page-theme .quote-doodle { color: #A4A49E; }
+    .home-page-theme .newsletter { background: #D8D8D3; }
+    .home-page-theme .newsletter .eyebrow,
+    .home-page-theme .newsletter > p:not(.eyebrow) { color: #555753; }
+    .home-page-theme .newsletter-shape { color: #C84C3A; }
+    .home-page-theme .round-link { border-color: #555753; color: #555753; }
+    .home-page-theme .home-link-card { background: rgba(216,216,211,.24); }
+    .home-page-theme .home-link-card:hover { background: #D8D8D3; }
+    .home-page-theme .text-link { border-color: #C84C3A; }
+    .home-page-theme .post-dialog { background: #F5F5F2; color: #555753; }
+    .home-page-theme .dialog-body { color: #555753; }
+  </style>
 </head>
 <body class="home-page-theme">
   <div class="paper-grain" aria-hidden="true"></div>
